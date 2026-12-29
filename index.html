@@ -390,8 +390,13 @@ async function api(body){if(!API||API.startsWith('__'))throw new Error('not conn
  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
  try{const r=await fetch(API,{method:'POST',body:JSON.stringify(body),signal:ctl.signal});const j=await r.json();if(!j.ok)throw new Error(j.error||'failed');return j}finally{clearTimeout(tm)}}
 const utm=(()=>{const p=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','ref'].forEach(k=>{if(p.get(k))o[k]=p.get(k).slice(0,80)});return o})();
+// Visits vs sign-ups: a random visitor number kept in this browser (no name, no IP). Each step counted once per visit.
+const VID=(()=>{try{let v=localStorage.getItem('pai_vid');if(!v){v=Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem('pai_vid',v)}return v}catch(e){return Math.random().toString(36).slice(2,14)}})();
+const STEP={1:'welcome',2:'email',4:'age',5:'setup',7:'reserve',9:'done'},seen={};
+function track(step){if(!step||seen[step]||!API||API.startsWith('__'))return;seen[step]=1;try{fetch(API,{method:'POST',body:JSON.stringify({type:'visit',vid:VID,step,src:utm,mobile:matchMedia('(pointer:coarse)').matches}),keepalive:true}).catch(()=>{})}catch(e){}}
+track('welcome');
 const hist=[];
-function fs(n,push=true){const cur=document.querySelector('.fs.on');if(cur&&push)hist.push(+cur.id.slice(2));document.querySelectorAll('.fs').forEach(x=>x.classList.remove('on'));$('fs'+n).classList.add('on');$('gate').scrollTo(0,0);requestAnimationFrame(()=>typeof centerLogos==='function'&&centerLogos());
+function fs(n,push=true){track(STEP[n]);const cur=document.querySelector('.fs.on');if(cur&&push)hist.push(+cur.id.slice(2));document.querySelectorAll('.fs').forEach(x=>x.classList.remove('on'));$('fs'+n).classList.add('on');$('gate').scrollTo(0,0);requestAnimationFrame(()=>typeof centerLogos==='function'&&centerLogos());
  document.querySelectorAll('#fs'+n+' .gsteps').forEach(g=>{const k=+g.dataset.step;g.innerHTML=Array.from({length:4},(_,i)=>`<i class="${i<k?'ok':''}"></i>`).join('')})}
 $('gate').addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-back]');if(!t)return;e.preventDefault();
  if(t.dataset.go==='signup')fs(2);else if(t.hasAttribute('data-back'))fs(hist.pop()??1,false)});
