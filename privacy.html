@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacy Policy — Pressure AI</title><meta name="robots" content="index,follow"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@400;600;700&display=block" rel="stylesheet">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}
 body{margin:0;background:radial-gradient(90% 40% at 20% 0%,rgba(255,45,45,.25),transparent 70%),#050505;color:#F5F5F5;font:16px/1.65 Sora,system-ui,sans-serif}
@@ -13,7 +13,8 @@ h1{font:400 46px/1.02 Anton,sans-serif;margin:0 0 6px}h1 em{color:#FF2D2D;font-s
 h2{font:400 24px/1.15 Anton,sans-serif;margin:30px 0 8px;color:#FFE08A;letter-spacing:.01em}
 p{margin:0 0 12px}.back{display:inline-block;margin-top:30px;padding:14px 22px;border-radius:16px;background:#FF2D2D;color:#fff;font:400 18px Anton,sans-serif;text-decoration:none}
 </style></head><body><main>
-<div class="top"><a class="brand" href="/">PRESSURE <em>AI</em> 👾</a><a href="/">Back to sign-up</a></div>
+<div class="top"><a class="brand" href="/">PRESSURE <em>AI</em> 👾</a><a id="backlink" href="/">Back to sign-up</a></div>
+<script>try{var q=new URLSearchParams(location.search);if(q.get("from")==="app"){var b=document.getElementById("backlink");b.textContent="Back to the app";b.href="#";b.onclick=function(e){e.preventDefault();if(history.length>1){history.back()}else{window.close()}};}}catch(e){}</script>
 <h1>PRIVACY <em>POLICY</em></h1>
 <p class="when">Effective December 29, 2026</p>
 <h2>The short version</h2><p>This policy covers the Pressure AI sign-up site and the Pressure AI app. We collect what you give us so Pressure AI can help you shop. We never sell it. You can download or delete it any time.</p>
